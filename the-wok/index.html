@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>THE WOK — Authentic Tamil Cuisine | Banana Leaf Dining</title>
+  <meta name="description" content="Experience the rich flavors of Tamizhagam with traditional recipes, fresh ingredients and timeless banana leaf dining culture at THE WOK.">
+  <meta name="theme-color" content="#F5EBD7">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/dish-modal.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ STICKY NAVIGATION BAR ============ -->
+  <header class="nav" id="nav" data-nav>
+    <div class="nav__inner">
+      <a class="logo" href="#home" aria-label="THE WOK — Authentic Tamil Cuisine">
+        <span class="logo__seal" aria-hidden="true">
+          <!-- Intricate Tamil Temple Gopuram Emblem -->
+          <svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 5V3M24 4.5V2M27 5V3"/>
+            <path d="M18 8h12l-1-3h-10l-1 3z" fill="currentColor" fill-opacity=".14"/>
+            <path d="M15 13h18l-1.5-5h-15L15 13z"/>
+            <path d="M12 19h24l-1.5-6h-21L12 19z" fill="currentColor" fill-opacity=".1"/>
+            <path d="M9 26h30l-1.5-7h-27L9 26z"/>
+            <path d="M6 34h36l-1.5-8h-33L6 34z" fill="currentColor" fill-opacity=".12"/>
+            <path d="M4 39h40M7 39v-5M41 39v-5"/>
+            <path d="M19 39v-8a5 5 0 0 1 10 0v8" fill="currentColor" fill-opacity=".2"/>
+            <path d="M18 13v6M24 8v18M30 13v6M14 26v8M34 26v8"/>
+          </svg>
+        </span>
+        <span class="logo__word">
+          <span class="logo__name">The Wok</span>
+          <span class="logo__sub">
+            <span data-bind="tagline">Authentic Tamil Cuisine</span>
+            <svg class="logo__leaf" viewBox="0 0 20 14" fill="currentColor" aria-hidden="true"><path d="M1 12C5 4 12 1 19 2c-2 7-8 11-18 10z"/></svg>
+          </span>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary" data-nav-links></nav>
+
+      <div class="nav__actions">
+        <a class="nav__bag" href="#dining" aria-label="Your banana leaf order" data-nav-bag>
+          <span data-icon="shopping-bag"></span>
+          <span class="nav__bag-count" data-cart-count>0</span>
+        </a>
+        <a class="btn btn--sm nav__cta" data-nav-cta href="#book">
+          <span data-icon="calendar" style="margin-right:-2px;"></span>
+          <span data-cta-label>Book a Table</span>
+          <span class="btn__dot"><span data-icon="arrow-right"></span></span>
+        </a>
+        <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-burger><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true" data-drawer>
+    <nav class="drawer__links" aria-label="Mobile" data-drawer-links></nav>
+    <div class="drawer__foot">
+      <div class="drawer__hours" data-hours></div>
+      <a class="btn btn--gold" data-nav-cta href="#book">
+        <span data-cta-label>Book a Table</span>
+        <span class="btn__dot"><span data-icon="arrow-up-right"></span></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Slide-over Banana Leaf Cart Drawer -->
+  <aside class="cart-drawer" aria-hidden="true" aria-label="Your Banana Leaf Order" data-cart-drawer>
+    <div class="cart-drawer__backdrop" data-cart-close></div>
+    <div class="cart-drawer__panel">
+      <div class="cart-drawer__head">
+        <h3>Your Banana Leaf</h3>
+        <button class="round-btn" type="button" aria-label="Close bag" data-cart-close><span data-icon="x"></span></button>
+      </div>
+      <div class="cart-drawer__body" data-cart-body></div>
+      <div class="cart-drawer__foot" data-cart-foot>
+        <div class="cart-drawer__row"><span>Subtotal</span><span data-cart-sub>₹0</span></div>
+        <div class="cart-drawer__row"><span>GST (5%)</span><span data-cart-tax>₹0</span></div>
+        <div class="cart-drawer__row cart-drawer__row--total"><span>Total</span><span data-cart-total>₹0</span></div>
+        <button class="btn" type="button" data-cart-checkout style="width:100%;justify-content:space-between;margin-top:8px;">
+          <span>Proceed to Checkout</span>
+          <span class="btn__dot"><span data-icon="check"></span></span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ============ 01. HERO SECTION (Reference-Matched Ceremonial Split) ============ -->
+    <section class="hero" id="home" aria-label="Authentic Tamil Cuisine Hero" data-hero>
+      <!-- Sepia Tamil Temple Gopuram, Palm Trees & Bullock Cart Horizon Illustration -->
+      <svg class="hero__temple-bg" viewBox="0 0 520 340" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+        <!-- Temple Gopuram -->
+        <path d="M210 280V220H350V280M222 220V176H338V220M234 176V136H326V176M246 136V102H314V136M258 102V72H302V102M268 72L280 42L292 72" fill="currentColor" fill-opacity=".06"/>
+        <path d="M266 280V235C266 218 294 218 294 235V280" fill="currentColor" fill-opacity=".1"/>
+        <path d="M242 220v-44M280 72v148M318 220v-44M210 280h140"/>
+        <!-- Palm trees left & right of temple -->
+        <path d="M165 280C170 230 175 190 182 152M182 152C160 142 142 152 132 168M182 152C165 130 144 128 128 136M182 152C195 130 214 134 226 148M182 152C202 150 216 164 224 180"/>
+        <path d="M385 280C382 238 378 202 372 168M372 168C352 156 336 164 326 178M372 168C392 152 410 158 422 174M372 168C385 144 405 142 418 150"/>
+        <!-- Bullock Cart & Palm Silhouettes at bottom horizon -->
+        <path d="M40 326H310"/>
+        <circle cx="115" cy="312" r="14"/><circle cx="115" cy="312" r="4"/>
+        <path d="M88 308h52v-16H94zM140 310l44 2M184 316v-18l24-4 14 8v14M190 316v10M216 316v10"/>
+      </svg>
+
+      <!-- Ceremonial Right-Side Maroon + Gold + Banana Leaf Meal -->
+      <div class="hero__ceremonial" data-hero-ceremonial>
+        <img src="assets/img/tamil/hero-ceremonial-leaf.jpg" alt="Traditional Tamil banana leaf meal with white Ponni rice, sambar, rasam, curd, payasam in brass bowls, brass tumbler, appalam, pickle, poriyal, kootu and aviyal" draggable="false">
+      </div>
+
+      <div class="hero__grid">
+        <!-- LEFT SIDE -->
+        <div class="hero__copy">
+          <p class="t-eyebrow hero__eyebrow" data-hero-eyebrow>AUTHENTIC TAMIL CUISINE</p>
+          <h1 class="hero__title">
+            <span class="mask"><span>A TASTE OF</span></span>
+            <span class="mask"><span>TAMIL <svg class="hero__title-leaf" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20C5 10 12 4 22 4c-2 10-8 16-19 16z"/></svg></span></span>
+            <span class="mask"><span>TRADITION</span></span>
+          </h1>
+          <p class="hero__desc" data-hero-desc></p>
+
+          <div class="hero__featured" data-hero-featured>
+            <p class="hero__feat-label">FEATURED DISH</p>
+            <h2 class="hero__feat-name" data-hero-name>Traditional Meals</h2>
+            <p class="hero__feat-price" data-hero-price>₹ 445</p>
+          </div>
+
+          <div class="hero__controls" data-hero-controls>
+            <button class="round-btn" type="button" aria-label="Previous dish" data-hero-prev><span data-icon="arrow-left"></span></button>
+            <span class="hero__count" data-hero-count><em>01</em> / 06</span>
+            <button class="round-btn" type="button" aria-label="Next dish" data-hero-next><span data-icon="arrow-right"></span></button>
+            <a class="btn" href="#dish" role="button" data-hero-view>
+              <span data-hero-view-label>View the Dish</span>
+              <span class="btn__dot"><span data-icon="eye"></span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE SPACER + Featured Dish Inset (shown when cycling beyond Traditional Meals) -->
+        <div class="hero__right-spacer">
+          <button class="hero__inset" type="button" data-hero-inset aria-label="View featured dish details">
+            <img src="assets/img/tamil/chettinad-chicken.jpg" alt="Featured Tamil dish" data-hero-inset-img>
+            <div class="hero__inset-txt">
+              <small>Selected Dish</small>
+              <strong data-hero-inset-name>Traditional Meals</strong>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02. CULTURAL HIGHLIGHT STRIP ============ -->
+    <section class="highlights" aria-label="Cultural Highlights">
+      <div class="container">
+        <div class="highlights__grid" data-highlights-grid></div>
+      </div>
+      <div class="tamil-border" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ 03. OUR STORY SECTION ============ -->
+    <section class="story" id="story" data-story>
+      <div class="container">
+        <div class="story__grid">
+          <div class="story__media">
+            <div class="story__photo">
+              <img src="assets/img/tamil/gallery-interior.jpg" alt="Traditional Chettinad Tamil dining hall and brass kuthuvilakku lamps" data-story-main-img loading="lazy">
+            </div>
+            <div class="story__inset">
+              <img src="assets/img/tamil/madras-filter-coffee.jpg" alt="Madras filter coffee in gleaming brass davara tumbler" data-story-inset-img loading="lazy">
+            </div>
+          </div>
+
+          <div class="story__copy">
+            <span class="t-eyebrow" data-story-eyebrow></span>
+            <h2 class="t-display story__heading" data-story-heading></h2>
+            <p class="story__tamil" data-story-tamil></p>
+            <p class="story__lead" data-story-lead></p>
+            <div class="story__body" data-story-body></div>
+            <div class="story__pillars" data-story-pillars></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04. INTERACTIVE BANANA LEAF ORDERING ============ -->
+    <section class="dining" id="dining" data-dining>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="t-eyebrow">Traditional Dining Experience</span>
+            <h2 class="t-display section-head__title">Build Your <em>Banana Leaf</em></h2>
+          </div>
+          <p class="section-head__sub">Select offerings below to watch each dish settle into its authentic Tamil serving area—with zero overlap, live pricing, and a dedicated second leaf for Biryani.</p>
+        </div>
+
+        <div class="dining__filters" data-leaf-filters></div>
+        <div class="dining__picker" data-leaf-picker></div>
+
+        <div class="dining__workspace">
+          <div class="leaf-stage-wrap">
+            <!-- Primary Banana Leaf -->
+            <div class="leaf-board">
+              <span class="leaf-board__label">Main Banana Leaf · வாழை இலை</span>
+              <img class="leaf-board__bg" src="assets/img/tamil/empty-banana-leaf.jpg" alt="Fresh green Tamil banana leaf" data-leaf-bg>
+              <div class="leaf-board__empty-msg" data-leaf-empty>
+                <div class="leaf-board__empty-pill">
+                  <strong>Your Leaf Awaits</strong>
+                  <span>Click any dish above—like Traditional Tamil Meals or Chettinad Chicken—to serve it onto the leaf.</span>
+                </div>
+              </div>
+              <div class="leaf-items-layer" data-leaf-main-items></div>
+            </div>
+
+            <!-- Dedicated Biryani Banana Leaf (only visible when Biryani is added so dishes never overlap) -->
+            <div class="leaf-board leaf-board--biryani" data-biryani-board>
+              <span class="leaf-board__label">Dedicated Biryani Leaf · பிரியாணி இலை</span>
+              <img class="leaf-board__bg" src="assets/img/tamil/empty-banana-leaf.jpg" alt="Dedicated banana leaf for Tamil Biryani" data-leaf-bg>
+              <div class="leaf-items-layer" data-leaf-biryani-items></div>
+            </div>
+          </div>
+
+          <!-- Live Order Summary Ticket -->
+          <aside class="leaf-ticket" aria-label="Banana Leaf Order Summary">
+            <div class="leaf-ticket__head">
+              <h3>Your Leaf Order</h3>
+              <button class="leaf-ticket__clear" type="button" data-leaf-clear>Clear Leaf</button>
+            </div>
+            <div class="leaf-ticket__list" data-ticket-list></div>
+            <div class="leaf-ticket__totals">
+              <div><span>Subtotal</span><span data-ticket-sub>₹0</span></div>
+              <div><span>GST (5%)</span><span data-ticket-tax>₹0</span></div>
+              <div class="leaf-ticket__grand"><span>Total</span><span data-ticket-total>₹0</span></div>
+            </div>
+            <div class="leaf-ticket__actions">
+              <button class="btn" type="button" data-leaf-checkout>
+                <span>Checkout Leaf Order</span>
+                <span class="btn__dot"><span data-icon="check"></span></span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05. COMPLETE MENU SECTION ============ -->
+    <section class="menu-sec" id="menu" data-menu>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="t-eyebrow">Culinary Repertoire</span>
+            <h2 class="t-display section-head__title">Our Authentic <em>Menu</em></h2>
+          </div>
+          <p class="section-head__sub">Explore morning tiffins, stone-ground Chettinad classics, coastal seafood, seeraga samba biryanis, and festive desserts.</p>
+        </div>
+
+        <div class="menu-sec__bar">
+          <div class="menu-tabs" data-menu-tabs></div>
+          <div class="diet-switch" role="group" aria-label="Dietary preference" data-diet-switch>
+            <button class="diet-switch__btn is-active" type="button" data-diet="all">All</button>
+            <button class="diet-switch__btn" type="button" data-diet="veg"><span class="diet-mark"></span><span>Veg</span></button>
+            <button class="diet-switch__btn" type="button" data-diet="non-veg"><span class="diet-mark diet-mark--nonveg"></span><span>Non-Veg</span></button>
+          </div>
+        </div>
+
+        <div class="menu-sections" data-menu-sections></div>
+      </div>
+    </section>
+
+    <!-- ============ 06. SIGNATURE DISHES (Horizontal Showcase) ============ -->
+    <section class="signatures" id="signatures" data-signatures>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="t-eyebrow">Chef's Heirloom Selection</span>
+            <h2 class="t-display section-head__title">Signature <em>Dishes</em></h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <p class="section-head__sub">Eight celebrated recipes passed down through Tamil kitchens.</p>
+            <div class="signatures__controls">
+              <button class="round-btn" type="button" aria-label="Scroll signatures left" data-sig-prev><span data-icon="arrow-left"></span></button>
+              <button class="round-btn" type="button" aria-label="Scroll signatures right" data-sig-next><span data-icon="arrow-right"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="signatures__track" data-sig-track></div>
+    </section>
+
+    <!-- ============ 07. TABLE RESERVATIONS ============ -->
+    <section class="booking" id="book" data-booking>
+      <div class="container">
+        <div class="booking__grid">
+          <div>
+            <span class="t-eyebrow">Virundhombal Hospitality</span>
+            <h2 class="t-display section-head__title">Reserve Your <em>Table</em></h2>
+            <p class="section-head__sub" style="margin-top:14px;">Join us for morning degree coffee, midday banana leaf feasts, or lantern-lit Chettinad dinners.</p>
+
+            <div class="booking__notes">
+              <div class="booking__note-box">
+                <strong>Sunday Royal Virundhu</strong>
+                <p>14-course traditional wedding feast served exclusively on fresh Thanjavur banana leaves from 12:00 PM.</p>
+              </div>
+              <div class="booking__note-box">
+                <strong>Private Family Courtyards</strong>
+                <p>Intimate teakwood alcoves available for family celebrations of 8 to 24 guests.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking__card">
+            <form class="booking__form" novalidate data-book-form>
+              <div class="form-row">
+                <div class="field">
+                  <label for="bk-name">Full Name</label>
+                  <input id="bk-name" name="name" type="text" placeholder="e.g. Karthik Subramanian" required>
+                  <span class="field__err"></span>
+                </div>
+                <div class="field">
+                  <label for="bk-phone">Phone Number</label>
+                  <input id="bk-phone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" required>
+                  <span class="field__err"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="bk-email">Email Address</label>
+                <input id="bk-email" name="email" type="email" placeholder="guest@example.com" required>
+                <span class="field__err"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="bk-date">Date</label>
+                  <input id="bk-date" name="date" type="date" required>
+                  <span class="field__err"></span>
+                </div>
+                <div class="field">
+                  <label for="bk-time">Time</label>
+                  <select id="bk-time" name="time" required>
+                    <option value="">Select time</option>
+                    <option value="08:30 AM">08:30 AM · Morning Tiffin</option>
+                    <option value="12:30 PM">12:30 PM · Banana Leaf Lunch</option>
+                    <option value="02:00 PM">02:00 PM · Afternoon Virundhu</option>
+                    <option value="07:30 PM">07:30 PM · Early Supper</option>
+                    <option value="09:00 PM">09:00 PM · Candlelit Dinner</option>
+                  </select>
+                  <span class="field__err"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="bk-guests">Number of Guests</label>
+                <select id="bk-guests" name="guests" required>
+                  <option value="">Select guests</option>
+                  <option value="2">2 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="8">8 Guests (Family Table)</option>
+                  <option value="12+">12+ Guests (Courtyard Feast)</option>
+                </select>
+                <span class="field__err"></span>
+              </div>
+
+              <div class="field">
+                <label for="bk-notes">Special Requests</label>
+                <textarea id="bk-notes" name="notes" rows="3" placeholder="Banana leaf seating preference, spice level, anniversary, or Jain/vegan requests..."></textarea>
+              </div>
+
+              <button class="btn" type="submit" style="width:100%;justify-content:space-between;">
+                <span>Confirm Table Reservation</span>
+                <span class="btn__dot"><span data-icon="calendar"></span></span>
+              </button>
+            </form>
+
+            <div class="booking__confirm" data-book-confirm>
+              <h3>Table Reserved</h3>
+              <p data-book-ref></p>
+              <button class="btn btn--gold btn--sm" type="button" data-book-again style="margin-top:18px;">
+                <span>Make Another Reservation</span>
+                <span class="btn__dot"><span data-icon="plus"></span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08. EDITORIAL MASONRY GALLERY ============ -->
+    <section class="gallery" id="gallery" data-gallery>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="t-eyebrow">Visual Chronicle</span>
+            <h2 class="t-display section-head__title">Inside <em>The Wok</em></h2>
+          </div>
+          <p class="section-head__sub">Carved teakwood courtyards, brass kuthuvilakku lamps, stone-ground masalas, and unhurried family feasts.</p>
+        </div>
+        <div class="gallery__masonry" data-gallery-grid></div>
+      </div>
+    </section>
+
+    <!-- ============ 09. TESTIMONIALS CAROUSEL ============ -->
+    <section class="voices" id="testimonials" data-voices>
+      <div class="container">
+        <div class="voices__wrap">
+          <span class="t-eyebrow">Guest Reflections</span>
+          <div class="voices__stars" aria-label="5 out of 5 stars">★ ★ ★ ★ ★</div>
+          <blockquote class="voices__quote" data-voice-quote></blockquote>
+          <p class="voices__author" data-voice-author></p>
+          <div class="voices__controls">
+            <button class="round-btn" type="button" aria-label="Previous testimonial" data-voice-prev><span data-icon="arrow-left"></span></button>
+            <div class="voices__dots" data-voice-dots></div>
+            <button class="round-btn" type="button" aria-label="Next testimonial" data-voice-next><span data-icon="arrow-right"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. CONTACT & LOCATION (Editable Placeholders) ============ -->
+    <section class="contact-sec" id="contact" data-contact-sec>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="t-eyebrow">Visit &amp; Connect</span>
+            <h2 class="t-display section-head__title">Find <em>Our Courtyard</em></h2>
+          </div>
+          <p class="section-head__sub">Visit our dining courtyard in Teynampet, Chennai or contact Afsar Ali directly for reservations and family Virundhu feasts.</p>
+        </div>
+
+        <div class="contact-sec__grid">
+          <div class="contact-cards" data-contact-cards></div>
+
+          <div class="map-card">
+            <div class="map-card__grid-bg" aria-hidden="true"></div>
+            <div class="map-card__pin">
+              <span data-icon="map-pin"></span>
+              <span>Teynampet, Chennai · Google Maps</span>
+            </div>
+            <div class="map-card__body">
+              <h3>THE WOK Courtyard</h3>
+              <p data-map-address></p>
+              <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+                <a class="btn btn--gold btn--sm" href="#" target="_blank" rel="noopener noreferrer" data-contact-ig>
+                  <span>@thewok.tamilcuisine</span>
+                  <span class="btn__dot"><span data-icon="arrow-up-right"></span></span>
+                </a>
+                <a class="btn btn--sm" href="#book">
+                  <span>Book Now</span>
+                  <span class="btn__dot"><span data-icon="calendar"></span></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 11. LUXURY FOOTER ============ -->
+  <footer class="site-foot" data-footer>
+    <div class="tamil-border" aria-hidden="true"></div>
+    <div class="site-foot__inner">
+      <div class="site-foot__top">
+        <div class="site-foot__brand">
+          <a class="logo" href="#home">
+            <span class="logo__seal" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4l2.5 4h-5L16 4z"/><path d="M11 11h10l1.5 4H9.5L11 11z"/><path d="M7 18h18l2 5H5l2-5z"/><path d="M4 26h24"/>
+              </svg>
+            </span>
+            <span class="logo__word">
+              <span class="logo__name">THE WOK</span>
+              <span class="logo__sub" data-bind="tagline">Authentic Tamil Cuisine</span>
+            </span>
+          </a>
+          <p class="site-foot__brand-desc" data-foot-desc></p>
+          <div class="site-foot__socials">
+            <a class="site-foot__social" href="#contact" aria-label="Instagram">IG</a>
+            <a class="site-foot__social" href="#contact" aria-label="Facebook">FB</a>
+            <a class="site-foot__social" href="#contact" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <div class="site-foot__links" data-foot-nav></div>
+        </div>
+
+        <div>
+          <h3>Menu Highlights</h3>
+          <div class="site-foot__links" data-foot-menu></div>
+        </div>
+
+        <div>
+          <h3>Contact &amp; Hours</h3>
+          <div class="site-foot__contact" data-contact></div>
+          <div class="site-foot__hours" data-hours></div>
+        </div>
+      </div>
+
+      <div class="site-foot__bottom">
+        <span data-bind="copyright"></span>
+        <span>Traditional Tamil Banana Leaf Dining · Prices in INR before 5% GST</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ EXPANDED DISH MODAL ============ -->
+  <div class="dish-modal" role="dialog" aria-modal="true" aria-labelledby="dm-name" data-dish-modal>
+    <div class="dish-modal__bg"></div>
+    <div class="dish-modal__glyph" aria-hidden="true" data-dm-glyph></div>
+    <div class="dish-modal__nav">
+      <button class="round-btn" type="button" aria-label="Previous dish" data-dm-prev><span data-icon="arrow-left"></span></button>
+      <button class="round-btn" type="button" aria-label="Next dish" data-dm-next><span data-icon="arrow-right"></span></button>
+    </div>
+    <button class="dish-modal__close" type="button" aria-label="Close dish" data-dm-close><span data-icon="x"></span></button>
+    <div class="dish-modal__inner">
+      <div class="dish-modal__visual">
+        <div class="dish-modal__sun"></div>
+        <div class="dish-modal__orbit"></div>
+        <div class="dish-modal__plate" data-dm-plate><img alt="" data-dm-img></div>
+      </div>
+      <div class="dish-modal__copy">
+        <p class="dish-modal__eyebrow" data-dm-eyebrow></p>
+        <h2 class="dish-modal__name" id="dm-name" data-dm-name></h2>
+        <p class="dish-modal__cn" data-dm-cn></p>
+        <p class="dish-modal__desc" data-dm-desc></p>
+        <dl class="dish-modal__facts">
+          <div><dt>Spice</dt><dd data-dm-spice></dd></div>
+          <div><dt>Diet</dt><dd data-dm-diet></dd></div>
+          <div><dt>Pair with</dt><dd data-dm-pair></dd></div>
+        </dl>
+        <div class="dish-modal__chips" data-dm-chips></div>
+        <div class="dish-modal__buy">
+          <p class="dish-modal__price" data-dm-price></p>
+          <button class="btn" type="button" data-dm-add>
+            <span data-dm-add-label>Add to Banana Leaf</span>
+            <span class="btn__dot"><span data-icon="plus"></span></span>
+          </button>
+        </div>
+        <p class="dish-modal__note" aria-live="polite" data-dm-note></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Toast -->
+  <div class="checkout-toast" role="status" aria-live="polite" data-checkout-toast></div>
+
+  <!-- vendor -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/vendor/icons.js" defer></script>
+  <!-- data -->
+  <script src="js/data/content.js" defer></script>
+  <script src="js/data/images.js" defer></script>
+  <!-- core -->
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <!-- sections -->
+  <script src="js/sections/nav.js" defer></script>
+  <script src="js/sections/hero.js" defer></script>
+  <script src="js/sections/highlights-story.js" defer></script>
+  <script src="js/sections/banana-leaf.js" defer></script>
+  <script src="js/sections/menu.js" defer></script>
+  <script src="js/sections/signatures.js" defer></script>
+  <script src="js/sections/experience.js" defer></script>
+  <script src="js/sections/footer.js" defer></script>
+  <script src="js/sections/dish-modal.js" defer></script>
+  <script src="js/core/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+/* ==========================================================================
+   THE WOK — Authentic Tamil Cuisine
+   Design System: Colors, Typography, Architectural Motifs, Reset & Controls
+   ========================================================================== */
+@font-face { font-family: "Archivo"; src: url(../assets/fonts/archivo-latin-standard-normal.woff2) format("woff2-variations"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url(../assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url(../assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url(../assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Core Tamil Cultural Luxury Palette */
+  --cream: #F5EBD7;
+  --cream-light: #FFF8EA;
+  --cream-deep: #EBDCC0;
+  --maroon: #76251F;
+  --maroon-deep: #581814;
+  --gold: #C69B42;
+  --gold-soft: #DFBD72;
+  --leaf: #334B32;
+  --leaf-bright: #436441;
+  --ink: #292319;
+  --ink-soft: rgba(41, 35, 25, .72);
+  --ink-muted: rgba(41, 35, 25, .52);
+  --line: rgba(41, 35, 25, .13);
+  --line-gold: rgba(198, 155, 66, .35);
+  --white: #FFFFFF;
+
+  /* Typography */
+  --f-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --f-head: "DM Sans", "Archivo", system-ui, -apple-system, sans-serif;
+  --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-tamil: "Noto Serif Tamil", "Latha", "Vijaya", serif;
+
+  /* Layout & Rhythm */
+  --gutter: clamp(18px, 4.2vw, 60px);
+  --max-w: 1440px;
+  --radius-s: 12px;
+  --radius-m: 22px;
+  --radius-l: 36px;
+  --nav-h: 82px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --shadow-soft: 0 18px 46px -22px rgba(41, 35, 25, .36);
+  --shadow-card: 0 14px 36px -18px rgba(41, 35, 25, .18);
+  --shadow-gold: 0 12px 32px -14px rgba(198, 155, 66, .32);
+}
+
+@media (max-width: 767px) {
+  :root { --nav-h: 60px; --gutter: 16px; }
+  .section-head { margin-bottom: 22px; gap: 10px; }
+  .section-head__title { font-size: clamp(30px, 8.5vw, 40px); margin-top: 6px; }
+  .section-head__sub { font-size: 14px; line-height: 1.5; }
+  .btn { height: 44px; padding: 0 7px 0 18px; font-size: 11.5px; }
+  .btn__dot { width: 30px; height: 30px; }
+  .round-btn { width: 40px; height: 40px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: auto; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body.is-locked { overflow: hidden; }
+
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+::selection { background: var(--maroon); color: var(--cream-light); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.i { width: 1.15em; height: 1.15em; flex: none; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 999; background: var(--ink); color: var(--cream-light); padding: 10px 16px; border-radius: 999px; font-size: 13px; }
+.skip-link:focus { top: 12px; }
+
+.container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding-inline: var(--gutter); }
+
+/* ---------- Typography ---------- */
+.t-eyebrow {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.t-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold);
+  flex: none;
+}
+
+.t-display {
+  font-family: var(--f-display);
+  font-weight: 600;
+  line-height: .96;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.t-display em { font-style: italic; font-weight: 500; color: var(--maroon); }
+
+.t-tamil {
+  font-family: var(--f-tamil);
+  font-weight: 500;
+  color: var(--maroon);
+  letter-spacing: .04em;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+  flex-wrap: wrap;
+}
+.section-head__title {
+  font-size: clamp(38px, 5vw, 68px);
+  margin-top: 12px;
+}
+.section-head__sub {
+  max-width: 44ch;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+/* Line mask for GSAP text reveals */
+.mask { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.mask > * { display: block; will-change: transform; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --bg: var(--maroon);
+  --fg: var(--cream-light);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 9px 0 24px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
+  box-shadow: 0 10px 26px -14px rgba(118, 37, 31, .55);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ink);
+  transform: translateY(102%);
+  transition: transform .5s var(--ease-out);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -14px rgba(41, 35, 25, .4); }
+.btn:hover::before { transform: translateY(0); }
+.btn:active { transform: translateY(0) scale(.98); }
+
+.btn__dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cream-light);
+  color: var(--maroon);
+  transition: transform .5s var(--ease-out), background .35s, color .35s;
+  flex: none;
+}
+.btn:hover .btn__dot { transform: rotate(45deg); background: var(--gold); color: var(--ink); }
+
+.btn--gold { --bg: var(--gold); --fg: var(--ink); box-shadow: var(--shadow-gold); }
+.btn--gold .btn__dot { background: var(--ink); color: var(--gold); }
+.btn--gold:hover { color: var(--cream-light); }
+.btn--gold:hover .btn__dot { background: var(--cream-light); color: var(--maroon); }
+
+.btn--leaf { --bg: var(--leaf); --fg: var(--cream-light); }
+.btn--leaf .btn__dot { background: var(--cream-light); color: var(--leaf); }
+
+.btn--ghost {
+  --bg: transparent;
+  --fg: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  padding: 0 22px;
+}
+.btn--ghost::before { background: var(--maroon); }
+.btn--ghost:hover { color: var(--cream-light); box-shadow: inset 0 0 0 1.5px var(--maroon); }
+
+.btn--sm { height: 44px; padding: 0 7px 0 18px; font-size: 11.5px; }
+.btn--sm .btn__dot { width: 30px; height: 30px; }
+
+.round-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  background: var(--cream-light);
+  color: var(--ink);
+  transition: background .35s var(--ease-out), color .35s, box-shadow .35s, transform .3s var(--ease-out);
+}
+.round-btn:hover { background: var(--maroon); color: var(--cream-light); box-shadow: none; }
+.round-btn:active { transform: scale(.92); }
+.round-btn .i { width: 20px; height: 20px; }
+
+/* ---------- Tamil Ornamental Borders & Badges ---------- */
+.tamil-border {
+  height: 18px;
+  width: 100%;
+  background-color: var(--maroon);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18' viewBox='0 0 48 18'%3E%3Cpath d='M0 18 L12 6 L24 18 L36 6 L48 18 Z' fill='%23C69B42' fill-opacity='0.28'/%3E%3Cpath d='M0 18 Q12 2 24 18 Q36 2 48 18' fill='none' stroke='%23C69B42' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23FFF8EA' fill-opacity='0.85'/%3E%3Ccircle cx='36' cy='12' r='2' fill='%23FFF8EA' fill-opacity='0.85'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 48px 18px;
+}
+
+.diet-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--leaf);
+  border-radius: 3px;
+  flex: none;
+}
+.diet-mark::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--leaf);
+}
+.diet-mark--nonveg { border-color: var(--maroon); }
+.diet-mark--nonveg::after {
+  background: var(--maroon);
+  border-radius: 0;
+  clip-path: polygon(50% 10%, 10% 90%, 90% 90%);
+  width: 9px;
+  height: 9px;
+}
+
+.spice-dots { display: inline-flex; align-items: center; gap: 4px; }
+.spice-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(41, 35, 25, .15); }
+.spice-dots i.on { background: var(--maroon); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

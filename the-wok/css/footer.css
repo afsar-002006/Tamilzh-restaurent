@@ -1,0 +1,104 @@
+/* ==========================================================================
+   LUXURY TAMIL CULTURAL FOOTER
+   ========================================================================== */
+.site-foot {
+  background: var(--ink);
+  color: var(--cream);
+  position: relative;
+}
+
+.site-foot__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 96px) var(--gutter) 32px;
+}
+
+.site-foot__top {
+  display: grid;
+  grid-template-columns: 1.4fr .9fr .9fr 1.1fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.site-foot__brand .logo__name { color: var(--cream-light); font-size: 26px; }
+.site-foot__brand .logo__sub { color: var(--gold-soft); }
+.site-foot__brand-desc {
+  margin-top: 16px;
+  font-size: 14.5px;
+  color: rgba(245, 235, 215, .74);
+  max-width: 36ch;
+  line-height: 1.7;
+}
+
+.site-foot__socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.site-foot__social {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 155, 66, .4);
+  display: grid;
+  place-items: center;
+  color: var(--gold-soft);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .3s, color .3s, transform .3s;
+}
+.site-foot__social:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+
+.site-foot h3 {
+  font-family: var(--f-head);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.site-foot__links { display: grid; gap: 10px; font-size: 14.5px; }
+.site-foot__links a {
+  color: rgba(245, 235, 215, .82);
+  transition: color .25s, transform .25s;
+  width: fit-content;
+}
+.site-foot__links a:hover { color: var(--gold-soft); transform: translateX(4px); }
+
+.site-foot__contact { display: grid; gap: 12px; font-size: 14.5px; }
+.site-foot__contact p, .site-foot__contact a {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: rgba(245, 235, 215, .82);
+}
+.site-foot__contact a:hover { color: var(--gold-soft); }
+.site-foot__contact .i { margin-top: 3px; color: var(--gold); }
+
+.site-foot__hours { margin-top: 14px; display: grid; gap: 6px; font-size: 13px; color: rgba(245, 235, 215, .66); }
+.site-foot__hours div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; border-bottom: 1px solid rgba(245, 235, 215, .1); }
+
+.site-foot__bottom {
+  margin-top: 52px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(245, 235, 215, .14);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12.5px;
+  color: rgba(245, 235, 215, .58);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1023px) {
+  .site-foot__top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .site-foot__inner { padding: 38px var(--gutter) 24px; }
+  .site-foot__top { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+  .site-foot__brand { grid-column: 1 / -1; }
+  .site-foot__top > div:last-child { grid-column: 1 / -1; }
+  .site-foot__bottom { margin-top: 28px; padding-top: 16px; }
+}

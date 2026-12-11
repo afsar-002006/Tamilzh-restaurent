@@ -1,0 +1,11 @@
+{
+  "name": "the-wok-tamil-cuisine",
+  "version": "1.0.0",
+  "description": "THE WOK — Authentic Tamil Cuisine static web application",
+  "private": true,
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "dev": "node server.cjs"
+  }
+}
