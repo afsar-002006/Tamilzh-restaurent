@@ -1017,11 +1017,11 @@
     scrollbar-width: none;
   }
   .dining__picker::-webkit-scrollbar { display: none; }
-  .pick-card { flex: 0 0 232px; scroll-snap-align: start; padding: 8px 10px; }
-  .pick-card__img { width: 42px; height: 42px; }
-  .pick-card__name { font-size: 15px; }
+  .pick-card { flex: 0 0 218px; scroll-snap-align: start; padding: 8px 10px; gap: 10px; }
+  .pick-card__img { width: 48px; height: 38px; border-radius: 9px; }
+  .pick-card__name { font-size: 14.5px; }
 
-  .leaf-board { aspect-ratio: 16 / 11; border-radius: 20px; }
+  .leaf-board { aspect-ratio: 16 / 10.5; border-radius: 18px; }
   .leaf-board__label { font-size: 9.5px; padding: 4px 10px; left: 10px; top: 10px; }
   .leaf-board__empty-pill { padding: 10px 14px; }
   .leaf-board__empty-pill strong { font-size: 18px; }
@@ -1031,8 +1031,8 @@
   .leaf-ticket__head h3 { font-size: 22px; }
   .leaf-ticket__list { max-height: 220px; margin: 12px 0; }
 
-  /* Compact Menu Tabs + Sleek Horizontal List Cards on Mobile */
-  .menu-sec__bar { gap: 10px; margin-bottom: 18px; }
+  /* Compact Menu Tabs + Sleek Non-Overlapping Horizontal Cards on Mobile */
+  .menu-sec__bar { gap: 10px; margin-bottom: 16px; }
   .menu-tabs {
     width: 100%;
     flex-wrap: nowrap;
@@ -1044,49 +1044,62 @@
   .menu-tabs::-webkit-scrollbar { display: none; }
   .menu-tabs .pill-btn { flex: none; padding: 7px 14px; font-size: 12px; }
   .diet-switch__btn { padding: 6px 11px; font-size: 11.5px; }
-  .menu-sections { gap: 28px; }
+  .menu-sections { gap: 24px; }
   .menu-group__head { padding: 10px 12px; margin-bottom: 12px; }
-  .menu-group__title { font-size: 21px; }
+  .menu-group__title { font-size: 20px; }
   .menu-group__tamil { font-size: 11px; }
   .menu-group__count { font-size: 11px; padding: 4px 9px; }
 
-  .menu-grid { grid-template-columns: 1fr; gap: 12px; }
+  .menu-grid { grid-template-columns: 1fr; gap: 10px; }
   .menu-card {
     display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
     border-radius: 16px;
   }
-  .menu-card__media { aspect-ratio: 1; height: 100%; min-height: 108px; }
+  .menu-card__media {
+    width: 92px;
+    height: 74px;
+    min-height: 0;
+    aspect-ratio: auto;
+    border-radius: 11px;
+    overflow: hidden;
+    flex: none;
+  }
   .menu-card__cat { display: none; }
-  .menu-card__body { padding: 10px 12px; }
-  .menu-card__top { margin-bottom: 4px; }
-  .menu-card__tamil { font-size: 10.5px; }
-  .menu-card__name { font-size: 18px; }
+  .menu-card__body { padding: 0; min-width: 0; }
+  .menu-card__top { margin-bottom: 3px; gap: 6px; }
+  .menu-card__tamil { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .menu-card__name { font-size: 17px; line-height: 1.15; }
   .menu-card__desc {
-    margin-top: 4px;
-    font-size: 12px;
-    line-height: 1.38;
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.35;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .menu-card__foot { margin-top: 8px; padding-top: 8px; }
-  .menu-card__price { font-size: 20px; }
-  .menu-card__btns .btn--sm { height: 34px; padding: 0 5px 0 12px; font-size: 10.5px; gap: 8px; }
+  .menu-card__foot { margin-top: 7px; padding-top: 7px; gap: 8px; }
+  .menu-card__price { font-size: 18px; }
+  .menu-card__btns .btn--sm { height: 32px; padding: 0 4px 0 11px; font-size: 10px; gap: 7px; }
   .menu-card__btns .btn--sm .btn__dot { width: 24px; height: 24px; }
 
   /* Compact Signatures, Booking, Gallery, Testimonials & Contact */
-  .sig-card { flex: 0 0 264px; }
+  .sig-card { flex: 0 0 248px; }
+  .sig-card__img { aspect-ratio: 16 / 10; }
   .sig-card__body { padding: 14px; }
-  .sig-card__name { font-size: 22px; }
+  .sig-card__name { font-size: 21px; }
   .form-row { grid-template-columns: 1fr; gap: 10px; }
   .booking__card { padding: 18px; border-radius: 22px; }
   .field input, .field select, .field textarea { padding: 10px 12px; font-size: 14px; }
   .gallery__masonry { columns: 2; column-gap: 10px; }
   .gallery__item { margin-bottom: 10px; border-radius: 14px; }
+  .gallery__item img, .gallery__item--tall img { aspect-ratio: 16 / 11; }
   .gallery__cap { padding: 16px 10px 10px; }
-  .gallery__cap strong { font-size: 15px; }
+  .gallery__cap strong { font-size: 14px; }
   .voices__quote { font-size: 20px; min-height: 0; }
   .contact-item { padding: 14px; border-radius: 16px; }
   .map-card { padding: 20px; min-height: 240px; border-radius: 22px; }
